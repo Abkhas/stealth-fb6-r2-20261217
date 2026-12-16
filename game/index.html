@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heist of the Blindeeye Auction</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #20140a; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Heist of the Blindeeye Auction: a top-down stealth game. Move with WASD or the arrow keys, sprint with Shift, crouch with C, interact with E, throw the chime with Q and use the rope with R. Lift star plates, bank them, and reach the exit unseen."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script>
+  // A boot error is written into the page (and the canvas) where a screenshot can show it.
+  window.addEventListener('error', (e) => {
+    const c = document.getElementById('game').getContext('2d');
+    c.fillStyle = '#fff3dc'; c.fillRect(0, 0, 1024, 640);
+    c.fillStyle = '#b8482e'; c.font = '20px monospace';
+    c.fillText('boot error: ' + (e.message || e.error), 40, 80);
+    String((e.error && e.error.stack) || '').split('\n').slice(0, 10).forEach((line, i) => c.fillText(line, 40, 120 + i * 26));
+  });
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
